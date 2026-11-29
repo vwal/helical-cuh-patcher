@@ -1,0 +1,1 @@
+{"name":"helical-cuh-patcher","version":"2.10.0-c1","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}

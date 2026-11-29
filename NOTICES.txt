@@ -1,0 +1,21 @@
+SDKC Instruments created the original Helical and CUH firmware. The site
+ships sparse patches over verified user-supplied originals. No rights to
+SDKC firmware or trademarks are granted. Product documentation and originals:
+https://github.com/SdkcInstruments/Helical
+
+vwal's original Helical and CUH changes and new patcher material are
+covered by LICENSE.txt. This independent custom build has no upstream
+mod project and is not an official SDKC release.
+
+USB transport and its simulated-device test were adapted from vwal's
+Seal Eggs Redux for Helical's Daisy flash geometry, vectors and final
+flash word. Retain vendor/REDUX-LICENSE.txt on the reused portions.
+https://github.com/vwal/seal-eggs-redux
+
+The bundled WebDFU and DfuSe libraries retain the copyright and license
+notices in vendor/WEBDFU-LICENSE.txt and vendor/INTELLIJEL-LICENSE.txt.
+https://github.com/devanlai/webdfu
+https://github.com/intellijel/firmware
+
+The custom releases are Helical 2.10+c1 and CUH 1.00+c1.
+Their firmware filenames use 2.10-c1 and 1.00-c1, respectively.

@@ -1,0 +1,1 @@
+Copy HSCAL.CFG to Helical. Select Neutral.scl on the receiver for slots 17-19 and Ratios.scl for 20-21. ConcertC.kbm anchors C on compatible receivers. Start at Root C with all transpose offsets neutral. Helical audio uses integer semitones.

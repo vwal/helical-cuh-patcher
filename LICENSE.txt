@@ -1,0 +1,25 @@
+Helical + CUH Non-Commercial MIT-style License
+LicenseRef-Helical-CUH-NonCommercial
+Copyright (c) 2026 vwal
+
+Permission is granted, free of charge, to use, copy, modify, merge,
+publish, distribute, and sublicense vwal's original changes, release
+tools and documentation for non-commercial purposes, provided this
+copyright notice and the full license accompany copies and substantial
+portions. Redistribution of these contributions and their derivatives
+must carry the same non-commercial limitation. Commercial supply,
+licensing or sale of the covered materials requires separate written
+permission from vwal.
+
+You may use the instrument in paid performances and recording sessions
+and sell the music you create. Unconditional donations are welcome.
+
+THE COVERED MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW,
+THE AUTHORS ARE NOT LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE MATERIALS OR THEIR USE.
+
+The SDKC originals, trademarks and third-party components have their own
+owners and terms. See NOTICES.txt. This is a custom MIT-style license
+with a non-commercial restriction.
