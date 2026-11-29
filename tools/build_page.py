@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 from hashlib import sha256
-from reference import features,configs,banks,install,flashing_notice
+from reference import features,configs,banks,helical_steps,cuh_steps,stock_recovery,flashing_notice
 site=Path(__file__).resolve().parents[1]
 css_version = sha256((site/'site.css').read_bytes()).hexdigest()[:10]
 app_version = sha256((site/'app.js').read_bytes()).hexdigest()[:10]
@@ -16,6 +16,7 @@ def flow(key, module, original, release, url, kind):
     <p class="status" id="{key}-status" role="status">Waiting for the original file.</p><a class="button" id="{key}-save" download hidden>Save patched {'.bin' if key=='helical' else '.uf2'} ↓</a>
     </article>'''
 patchers=flow('helical','Helical','2.10 beta','2.10+c1',official+'/raw/refs/heads/main/beta/helical_firmware_v2.10.bin','Daisy Seed')+flow('cuh','CUH','1.00','1.00+c1',official+'/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip','RP2040')
+helical_steps_html = ''.join(f'<li>{step}</li>' for step in helical_steps)
 tables=''
 for name,subtitle,rows in configs:
     tables+=f'<details><summary><code>{name}</code><span>{subtitle}</span></summary><dl class="variables">'
@@ -62,11 +63,11 @@ profiles=' · '.join(link('downloads/profiles/'+s+'/HMIDI.CFG',l,'',True) for s,
 <section id="patch"><div class="heading"><div><p class="eyebrow">Firmware workshop</p><h2>Build your files</h2></div></div><p class="lede">Choose the matching original for each module. This page checks the input, patches a copy in browser memory and verifies the output hash before offering the download. Your firmware stays on this computer.</p>
 <noscript>Enable JavaScript for the patchers and USB programmer. All documentation and SD resources are available below.</noscript>
 <div class="duo">{patchers}</div><div class="sd"><div><h3>Helical also needs the SD payload</h3><p>Copy <code>HELI.BIN</code> to the root of your working SD card. Keep your calibration, wavetables and settings. This file contains the performance features.</p></div>{link('downloads/HELI.BIN','Download HELI.BIN ↓','pill',True)}</div></section>
-<section id="install"><p class="eyebrow">Installation</p><h2>Two modules, two update paths</h2><div class="duo"><article class="install"><h3>Helical · Daisy USB</h3><ol><li>Prepare the SD card. Power the rack off and connect a data cable to Helical’s <b>rear Daisy micro-USB port</b>.</li><li>On the back of the Helical module, hold <b>BOOT</b>, press and release <b>RESET</b>, then release <b>BOOT</b>.</li><li>Build the Helical firmware above in desktop Chrome or Edge. <b>This flasher automatically uses the firmware you just patched. You don’t need to select the downloaded file.</b> If you close or reload this page, build the firmware again.</li><li>Tick the confirmation box, click <b>Connect Daisy</b> and select Helical’s Daisy in the USB device list. Click <b>Write and verify</b>. When readback finishes, click <b>Restart Helical</b>, disconnect USB and power the rack with the prepared SD card.</li></ol>
+<section id="install"><p class="eyebrow">Installation</p><h2>Two modules, two update paths</h2><div class="duo"><article class="install"><h3>Helical · Daisy USB</h3><ol>{helical_steps_html}</ol>
 <label class="check"><input id="confirm" type="checkbox"> I have identified the connected Daisy as my Helical.</label><div class="actions small"><button id="connect" disabled>Connect Daisy</button><button id="write" disabled>Write and verify</button><button id="restart" hidden>Restart Helical</button><button id="disconnect" hidden>Disconnect</button></div><progress id="progress" max="100" value="0" hidden></progress><p class="status" id="usb-status" role="status">Checking browser USB support…</p>
 <p>{link('https://flash.daisy.audio/','Official Daisy Programmer ↗')} also accepts the generated BIN in <b>File Upload</b>.</p></article>
-<article class="install"><h3>CUH · RPI-RP2 drive</h3>{li(install[4:6])}</article></div>
-<details class="recovery"><summary>Recovery for either module</summary><p>{escape(install[-1][1])}</p></details></section>
+<article class="install"><h3>CUH · RPI-RP2 drive</h3>{li(cuh_steps)}</article></div>
+<details class="recovery"><summary>Recovery for either module</summary><p>{escape(stock_recovery[1])}</p></details></section>
 <section id="features"><p class="eyebrow">Over stock 2.10 beta</p><h2>What changes on the rack</h2><p class="lede">Before adding the new performance features, we fixed bugs in the stock Helical 2.10 beta that affected wavetable loading, calibration, and reading settings from the SD card.</p><div class="featuregrid">{fhtml}</div><h3 class="subhead">SD configuration by feature</h3><p class="lede">These optional ASCII files live at the SD root and are read at boot. Numeric settings take a key and a space-separated integer. Use <code>#</code> for comments. Range edits save separately in Helical’s own records.</p>{tables}</section>
 <section id="library"><p class="eyebrow">SD library</p><div class="heading"><h2>Scales &amp; profiles</h2>{link('downloads/scale-library.zip','All scales ↓','pill',True)}</div><p class="lede">Install one bank as <code>HSCAL.CFG</code> and reboot. Keep your 16-row <code>scale.txt</code>. Five-row banks fill slots 17–21. The nine-row bank fills 17–25.</p><div class="banks">{bhtml}</div><p>The scale ZIP includes the receiver’s <b>Neutral.scl</b> (slots 17–19), <b>Ratios.scl</b> (20–21), and <b>ConcertC.kbm</b>. Helical’s local oscillators use integer semitones.</p><div class="sd"><div><h3>Configuration examples</h3><p>Choose one outgoing MIDI profile as <code>HMIDI.CFG</code>. {profiles}.</p>
 <p>{link('downloads/HPERF.CFG','HPERF.CFG','',True)} for startup and timing · {link('downloads/HROOT.CFG','HROOT.CFG','',True)} for incoming CC and wheel.</p></div>{link('downloads/config-examples.zip','All examples ↓','pill',True)}</div></section>

@@ -6,7 +6,7 @@ from reportlab.lib.pagesizes import A4, letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
-from reference import features, configs, banks, install, panel, timing, midi
+from reference import features, configs, banks, install_prep, helical_steps, cuh_steps, stock_recovery, panel, timing, midi
 dest=Path(__file__).resolve().parents[1]/'docs'
 ink='#152e32';soft='#374f50';teal='#09675f';line='#b6c7c1';warm='#884111'
 def paint(value):return colors.HexColor(value)
@@ -19,11 +19,11 @@ class Book:
         self.x=42;self.width=self.w-84
     def txt(self,x,y,text,size=10,font='Helvetica',color=ink):
         self.c.setFont(font,size);self.c.setFillColor(paint(color));self.c.drawString(x,y,text)
-    def para(self,y,text,size=10.7,lead=15.3,x=None,width=None,color=soft,bold=False):
+    def para(self,y,text,size=10.7,lead=15.3,x=None,width=None,color=soft,bold=False,markup=False):
         x=self.x if x is None else x
         width=self.width if width is None else width
         style=ParagraphStyle('p',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,leading=lead,textColor=paint(color),spaceAfter=0)
-        p=Paragraph(escape(text),style);_,h=p.wrap(width,self.h)
+        p=Paragraph(text if markup else escape(text),style);_,h=p.wrap(width,self.h)
         p.drawOn(self.c,x,y-h)
         if y-h<42:raise ValueError(('Overflow',self.n,text))
         return y-h
@@ -39,10 +39,10 @@ class Book:
         self.txt(self.x,21,'vwal  /  '+self.kind,8,'Helvetica',soft)
         self.c.setFont('Courier',8);self.c.drawRightString(self.w-self.x,21,f'{self.n} / {self.total}')
         return y-21
-    def entries(self,y,rows):
+    def entries(self,y,rows,*,size=10.7,lead=15.3,gap=14):
         for heading,body in rows:
             y=self.para(y,heading,12.6,16,color=teal,bold=True)-3
-            y=self.para(y,body)-14
+            y=self.para(y,body,size,lead)-gap
         return y
     def settings(self,y,group):
         name,subtitle,rows=group
@@ -54,8 +54,15 @@ class Book:
     def finish(self):assert self.n==self.total;self.c.save()
 def guide(size,fmt):
     b=Book(dest/f'guide-{fmt}.pdf',size,'Player and installation guide',fmt.upper(),7)
-    y=b.page('Install & recover','Start with the exact SDKC originals. Helical uses its Daisy Seed and SD card. CUH has its own powered USB update procedure.')
-    b.entries(y,install)
+    y=b.page('Install & recover','Use the patcher at vwal.github.io/helical-cuh-patcher/. Helical uses its Daisy Seed and SD card. CUH has its own powered USB update procedure.')
+    y = b.entries(y, install_prep, size=10.5, lead=14, gap=9)
+    y = b.para(y, 'Helical · Daisy USB', 12.6, 16, color=teal, bold=True) - 3
+    y = b.para(y, 'Copy HELI.BIN to the SD card root. Keep your scales, wavetables, settings and calibration.', 10.5, 14) - 4
+    for number, step in enumerate(helical_steps, 1):
+        b.txt(b.x, y - 11, f'{number}.', 10.5, 'Helvetica-Bold', teal)
+        y = b.para(y, step, 10.5, 14, x=b.x+18, width=b.width-18, markup=True) - 4
+    y = b.para(y, 'The official Daisy Programmer File Upload tab also accepts your patched .bin.', 10.5, 14) - 9
+    b.entries(y, [*cuh_steps, stock_recovery], size=10.5, lead=14, gap=9)
     y=b.page('Play a locked phrase','Each group has eight voice lanes. Raise Poly enough to hear both groups when monitoring the split outputs.')
     y=b.entries(y,panel)
     b.entries(y,[('First listening test','Lock a recognizable phrase. Set all three transpose CCs to 64. Send Arc 71 and Orbit 52. You should hear Arc a fifth up and Orbit an octave down. Send master 66 to lift both another two semitones.')])

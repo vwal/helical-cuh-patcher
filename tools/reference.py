@@ -64,11 +64,18 @@ midi=[
 ('Iridium Desktop','Enable MPE on the receiving instrument and match bendRange (the example uses 24). Choose a patch that maps per-note pressure to amplitude or a clearly audible parameter. Start with Glide low, raise it, then lengthen Env to hear overlapping voices.'),
 ('Independent expression','Manager channel 1 and members 2–9 carry eight lanes of one group. Env drives 7-bit Channel Pressure and Glide drives 14-bit Pitch Bend. Modes 1/2 suppress legacy knob CC output. Internal audio still plays both groups.'),
 ('DROP on channel 16','Use absolute CC21 (master), CC102 (Arc), CC103 (Orbit). 40 = −24, 52 = −12, 64 = unison, 71 = +7, 76 = +12, 88 = +24. Offsets add. Pitch wheel bends both groups including sounding notes. Stock CC1 still selects stock scales.')]
-install=[
+helical_steps = (
+    'Prepare the SD card. Power the rack off and connect a data cable to Helical’s <b>rear Daisy micro-USB port</b>.',
+    'On the back of the Helical module, hold <b>BOOT</b>, press and release <b>RESET</b>, then release <b>BOOT</b>.',
+    'Build the Helical firmware above in desktop Chrome or Edge. <b>This flasher automatically uses the firmware you just patched. You don’t need to select the downloaded file.</b> If you close or reload this page, build the firmware again.',
+    'Tick the confirmation box, click <b>Connect Daisy</b> and select Helical’s Daisy in the USB device list. Click <b>Write and verify</b>. When readback finishes, click <b>Restart Helical</b>, disconnect USB and power the rack with the prepared SD card.',
+)
+install_prep=[
 ('Before modifying either unit','SDKC excludes unauthorized firmware modifications from its manufacturer warranty and warns that custom Daisy firmware may damage Helical and void the warranty. Back up the entire working SD card, especially calibration.txt. Keep both original images for recovery. ' + flashing_notice),
 ('Prepare the files','Choose SDKC’s helical_firmware_v2.10.bin in the Helical patcher. For CUH, unzip SDKC’s Cuh_firmware_v1.00.zip and choose Cuh_v1.00.uf2. Each patcher checks the exact original and resulting file with SHA-256 in your browser.'),
-('Helical · SD and Daisy','Power the rack off. Copy HELI.BIN to the SD root with that exact name. Keep stock scales, wavetables, settings and calibration. Connect the rear Daisy Seed micro-USB data port to the computer. Hold BOOT, press and release RESET, then release BOOT.'),
-('Write Helical','In desktop Chrome or Edge choose the Daisy DFU device in the on-site flasher, then Write and verify. Wait for completed readback before restarting. The official Daisy Programmer File Upload tab also accepts your patched .bin. Disconnect USB and boot with the prepared SD card.'),
+]
+cuh_steps=[
 ('CUH · case power required','With the rack off, disconnect CUH’s rear USB-A link to Helical and leave the Eurorack power ribbon attached. Connect a USB data cable from CUH’s front USB-C port to the computer, then power on the case. Hold BOOT, press and release RESET, then release BOOT.'),
 ('Copy the UF2','Wait for RPI-RP2. If needed, check INFO_UF2.TXT for Board-ID RPI-RP2. Copy CUH_1.00-c1.uf2 onto that drive. Wait for copying to finish and the drive to eject automatically. Power off before restoring the rear Helical link with the supplied cable.'),
-('Recover stock','Use Daisy Programmer File Upload with the original Helical binary. Restore your backed-up card. To restore CUH, repeat the powered RPI-RP2 procedure with the original CUH UF2. If Helical starts with stock-like controls, first check the card-root HELI.BIN and its spelling.')]
+]
+stock_recovery = ('Recover stock','Use Daisy Programmer File Upload with the original Helical binary. Restore your backed-up card. To restore CUH, repeat the powered RPI-RP2 procedure with the original CUH UF2. If Helical starts with stock-like controls, first check the card-root HELI.BIN and its spelling.')
