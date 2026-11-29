@@ -110,7 +110,10 @@ async function operation(action) {
 }
 $('connect').onclick = () => operation(async () => {
   session = await connectHelical();
-  usbStatus('Connected to '+session.productName+'. Build the Helical image above, then choose Write and verify.');
+  const nextStep = image
+    ? 'The verified firmware from this tab is ready. Choose Write and verify.'
+    : 'Build the Helical firmware above, then choose Write and verify.';
+  usbStatus('Connected to ' + session.productName + '. ' + nextStep);
 });
 $('write').onclick = () => operation(async () => {
   const chosen=image;
