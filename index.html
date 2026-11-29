@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Build custom firmware for SDKC Helical and CUH in your browser. Download scales, printable guides and the SD payload.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Helical 2.10+c1 + CUH 1.00+c1 · Firmware patcher</title><link rel="icon" href="data:,"><link rel="stylesheet" href="site.css?v=007c989741"><script src="theme.js"></script>
-<script defer src="vendor/dfu.js"></script><script defer src="vendor/dfuse.js"></script><script type="module" src="app.js"></script></head>
+<title>Helical 2.10+c1 + CUH 1.00+c1 · Firmware patcher</title><link rel="icon" href="data:,"><link rel="stylesheet" href="site.css?v=0a39b0d6fe"><script src="theme.js"></script>
+<script defer src="vendor/dfu.js"></script><script defer src="vendor/dfuse.js"></script><script type="module" src="app.js?v=9da00d413f"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="#main"><span class="brandmark" aria-hidden="true">≋</span>Helical <i>/</i> CUH</a>
 <nav aria-label="Main"><a href="#patch">Patcher</a><a href="#features">Features</a><a href="#library">Library</a><a href="#guides">Guides</a></nav>
 <div class="prefs"><details class="projects"><summary>Other projects by me</summary><div><a class="" href="https://vwal.github.io/morphagene-patcher/">Morphagene mod ↗</a><a class="" href="https://vwal.github.io/seal-eggs-redux/">Sealegs mod ↗</a><a class="" href="https://vwal.github.io/bitbox-mkii-patcher/">Bitbox MkII mod ↗</a><span>Assimil8or mod <small>Coming soon</small></span></div></details><button id="theme" aria-label="Toggle day or night mode">Day / Night</button></div></div></header>
@@ -33,11 +33,11 @@
 <noscript>Enable JavaScript for the patchers and USB programmer. All documentation and SD resources are available below.</noscript>
 <div class="duo"><article class="patchcard" id="helical-tool"><div class="card-head"><span class="unit">Daisy Seed</span><span class="mono">2.10 beta → 2.10+c1</span></div><h3>Patch Helical to 2.10+c1</h3>
     <p>Start with the original Helical 2.10 beta binary. <a class="" href="https://github.com/SdkcInstruments/Helical/raw/refs/heads/main/beta/helical_firmware_v2.10.bin">Get SDKC’s original ↗</a></p>
-    <label class="filefield"><span>Choose original .bin</span><input id="helical-file" type="file" accept=".bin"></label>
+    <label class="filefield"><span>Drop or choose the original .bin</span><input id="helical-file" type="file" disabled accept=".bin"></label>
     <p class="status" id="helical-status" role="status">Waiting for the original file.</p><a class="button" id="helical-save" download hidden>Save patched .bin ↓</a>
     </article><article class="patchcard" id="cuh-tool"><div class="card-head"><span class="unit">RP2040</span><span class="mono">1.00 → 1.00+c1</span></div><h3>Patch CUH to 1.00+c1</h3>
     <p>Unzip the original CUH 1.00 archive and choose its UF2 file. <a class="" href="https://github.com/SdkcInstruments/Helical/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip">Get SDKC’s original ↗</a></p>
-    <label class="filefield"><span>Choose original .uf2</span><input id="cuh-file" type="file" accept=".uf2"></label>
+    <label class="filefield"><span>Drop or choose the original .uf2</span><input id="cuh-file" type="file" disabled accept=".uf2"></label>
     <p class="status" id="cuh-status" role="status">Waiting for the original file.</p><a class="button" id="cuh-save" download hidden>Save patched .uf2 ↓</a>
     </article></div><div class="sd"><div><h3>Helical also needs the SD payload</h3><p>Copy <code>HELI.BIN</code> to the root of your working SD card. Keep your calibration, wavetables and settings. This file contains the performance features.</p></div><a class="pill" href="downloads/HELI.BIN" download>Download HELI.BIN ↓</a></div></section>
 <section id="install"><p class="eyebrow">Installation</p><h2>Two modules, two update paths</h2><div class="duo"><article class="install"><h3>Helical · Daisy USB</h3><ol><li>Prepare the SD card. Power the rack off and connect a data cable to Helical’s <b>rear Daisy micro-USB</b>.</li><li>Hold BOOT, press and release RESET, then release BOOT.</li><li>Build the Helical file above. In desktop Chrome or Edge, identify the target and connect. Write, allow readback to finish, then restart. Disconnect USB and power the rack with the prepared card.</li></ol>

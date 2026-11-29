@@ -18,6 +18,45 @@ function refresh() {
 }
 $('confirm').addEventListener('change',refresh);
 usbStatus(usbReady ? 'Ready for a Daisy in ROM DFU mode.' : 'For on-site USB use desktop Chrome or Edge on localhost or HTTPS. You can also download the patched file and use Daisy Programmer.');
+
+function isFileDrag(event) {
+  return event.dataTransfer?.types.includes('Files');
+}
+
+// A missed drop must not navigate away from a patch or a USB write.
+window.addEventListener('dragover', event => {
+  if (isFileDrag(event) && !event.defaultPrevented) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'none';
+  }
+});
+window.addEventListener('drop', event => {
+  if (isFileDrag(event)) event.preventDefault();
+});
+
+function bindFileDrop(input, selectFiles) {
+  const field = input.closest('.filefield');
+  field.addEventListener('dragover', event => {
+    if (!isFileDrag(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = input.disabled ? 'none' : 'copy';
+    field.classList.toggle('drag-over', !input.disabled);
+  });
+  field.addEventListener('dragleave', event => {
+    if (!field.contains(event.relatedTarget)) field.classList.remove('drag-over');
+  });
+  field.addEventListener('drop', event => {
+    field.classList.remove('drag-over');
+    if (!isFileDrag(event)) return;
+    event.preventDefault();
+    if (input.disabled) return;
+    const files = event.dataTransfer.files;
+    if (files.length === 1) input.files = files;
+    else input.value = '';
+    selectFiles(files);
+  });
+}
+
 async function bindRelease() {
   for (const key of ['helical','cuh']) $(key+'-file').disabled = true;
   if (!secure) throw Error('Open this page on localhost or HTTPS for firmware verification.');
@@ -28,19 +67,23 @@ async function bindRelease() {
     const input = $(key+'-file'), save = $(key+'-save'), status = $(key+'-status');
     let revision = 0, url;
     input.disabled = false;
-    input.addEventListener('change',async () => {
+    async function selectFiles(files) {
       const attempt = ++revision;
       if (url) URL.revokeObjectURL(url);
       save.hidden = true;
       save.removeAttribute('href');
       if (key === 'helical') image = null;
       refresh();
-      const file = input.files[0];
+      if (files.length > 1) {
+        status.textContent = 'Choose one original ' + input.accept + ' file at a time.';
+        return;
+      }
+      const file = files[0];
       if (!file) { status.textContent = 'Waiting for the original file.'; return; }
       status.textContent = 'Checking the original and building your file…';
       try {
         const spec = release[key];
-        if (file.size !== spec.inputSize) throw Error('Unexpected file size. Choose the extracted original for this module.');
+        if (file.size !== spec.inputSize) throw Error('Unexpected file size. Choose the original ' + input.accept + ' file for this module.');
         const result = await buildImage(await file.arrayBuffer(), spec);
         if (attempt !== revision) return;
         url = URL.createObjectURL(new Blob([result], {type:'application/octet-stream'}));
@@ -51,7 +94,9 @@ async function bindRelease() {
         if (attempt === revision) status.textContent = err.message;
       }
       refresh();
-    });
+    }
+    input.addEventListener('change', () => selectFiles(input.files));
+    bindFileDrop(input, selectFiles);
   }
 }
 bindRelease().catch(err => {

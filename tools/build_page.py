@@ -5,13 +5,14 @@ from hashlib import sha256
 from reference import features,configs,banks,install,flashing_notice
 site=Path(__file__).resolve().parents[1]
 css_version = sha256((site/'site.css').read_bytes()).hexdigest()[:10]
+app_version = sha256((site/'app.js').read_bytes()).hexdigest()[:10]
 official='https://github.com/SdkcInstruments/Helical'
 def link(url, label, css='', download=False):
     return f'<a class="{css}" href="{url}"'+(' download' if download else '')+f'>{escape(label)}</a>'
 def flow(key, module, original, release, url, kind):
     return f'''<article class="patchcard" id="{key}-tool"><div class="card-head"><span class="unit">{kind}</span><span class="mono">{original} → {release}</span></div><h3>Patch {module} to {release}</h3>
     <p>{'Start with the original Helical 2.10 beta binary.' if key=='helical' else 'Unzip the original CUH 1.00 archive and choose its UF2 file.'} {link(url,'Get SDKC’s original ↗')}</p>
-    <label class="filefield"><span>Choose original {'.bin' if key=='helical' else '.uf2'}</span><input id="{key}-file" type="file" accept="{'.bin' if key=='helical' else '.uf2'}"></label>
+    <label class="filefield"><span>Drop or choose the original {'.bin' if key=='helical' else '.uf2'}</span><input id="{key}-file" type="file" disabled accept="{'.bin' if key=='helical' else '.uf2'}"></label>
     <p class="status" id="{key}-status" role="status">Waiting for the original file.</p><a class="button" id="{key}-save" download hidden>Save patched {'.bin' if key=='helical' else '.uf2'} ↓</a>
     </article>'''
 patchers=flow('helical','Helical','2.10 beta','2.10+c1',official+'/raw/refs/heads/main/beta/helical_firmware_v2.10.bin','Daisy Seed')+flow('cuh','CUH','1.00','1.00+c1',official+'/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip','RP2040')
@@ -32,7 +33,7 @@ profiles=' · '.join(link('downloads/profiles/'+s+'/HMIDI.CFG',l,'',True) for s,
 <meta name="color-scheme" content="light dark"><meta name="description" content="Build custom firmware for SDKC Helical and CUH in your browser. Download scales, printable guides and the SD payload.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Helical 2.10+c1 + CUH 1.00+c1 · Firmware patcher</title><link rel="icon" href="data:,"><link rel="stylesheet" href="site.css?v={css_version}"><script src="theme.js"></script>
-<script defer src="vendor/dfu.js"></script><script defer src="vendor/dfuse.js"></script><script type="module" src="app.js"></script></head>
+<script defer src="vendor/dfu.js"></script><script defer src="vendor/dfuse.js"></script><script type="module" src="app.js?v={app_version}"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="#main"><span class="brandmark" aria-hidden="true">≋</span>Helical <i>/</i> CUH</a>
 <nav aria-label="Main"><a href="#patch">Patcher</a><a href="#features">Features</a><a href="#library">Library</a><a href="#guides">Guides</a></nav>
 <div class="prefs"><details class="projects"><summary>Other projects by me</summary><div>{link('https://vwal.github.io/morphagene-patcher/','Morphagene mod ↗')}{link('https://vwal.github.io/seal-eggs-redux/','Sealegs mod ↗')}{link('https://vwal.github.io/bitbox-mkii-patcher/','Bitbox MkII mod ↗')}<span>Assimil8or mod <small>Coming soon</small></span></div></details><button id="theme" aria-label="Toggle day or night mode">Day / Night</button></div></div></header>
