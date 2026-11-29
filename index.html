@@ -31,11 +31,11 @@
 </div><p>The firmware changes have been tested over repeated sessions on Helical and CUH hardware. Both patchers also verify the original and patched files to reduce the risk of flashing the wrong image. The firmware is provided as-is. Installing it on either module is at your own risk.</p></aside>
 <section id="patch"><div class="heading"><div><p class="eyebrow">Firmware workshop</p><h2>Build your files</h2></div></div><p class="lede">Choose the matching original for each module. This page checks the input, patches a copy in browser memory and verifies the output hash before offering the download. Your firmware stays on this computer.</p>
 <noscript>Enable JavaScript for the patchers and USB programmer. All documentation and SD resources are available below.</noscript>
-<div class="duo"><article class="patchcard" id="helical-tool"><div class="card-head"><span class="unit">Daisy Seed</span><span class="mono">built on 2.10 beta</span></div><h3>Patch Helical to 2.10+c1</h3>
+<div class="duo"><article class="patchcard" id="helical-tool"><div class="card-head"><span class="unit">Daisy Seed</span><span class="mono">2.10 beta → 2.10+c1</span></div><h3>Patch Helical to 2.10+c1</h3>
     <p>Start with the original Helical 2.10 beta binary. <a class="" href="https://github.com/SdkcInstruments/Helical/raw/refs/heads/main/beta/helical_firmware_v2.10.bin">Get SDKC’s original ↗</a></p>
     <label class="filefield"><span>Choose original .bin</span><input id="helical-file" type="file" accept=".bin"></label>
     <p class="status" id="helical-status" role="status">Waiting for the original file.</p><a class="button" id="helical-save" download hidden>Save patched .bin ↓</a>
-    </article><article class="patchcard" id="cuh-tool"><div class="card-head"><span class="unit">RP2040</span><span class="mono">built on 1.00</span></div><h3>Patch CUH to 1.00+c1</h3>
+    </article><article class="patchcard" id="cuh-tool"><div class="card-head"><span class="unit">RP2040</span><span class="mono">1.00 → 1.00+c1</span></div><h3>Patch CUH to 1.00+c1</h3>
     <p>Unzip the original CUH 1.00 archive and choose its UF2 file. <a class="" href="https://github.com/SdkcInstruments/Helical/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip">Get SDKC’s original ↗</a></p>
     <label class="filefield"><span>Choose original .uf2</span><input id="cuh-file" type="file" accept=".uf2"></label>
     <p class="status" id="cuh-status" role="status">Waiting for the original file.</p><a class="button" id="cuh-save" download hidden>Save patched .uf2 ↓</a>

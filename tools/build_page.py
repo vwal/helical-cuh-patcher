@@ -8,13 +8,13 @@ css_version = sha256((site/'site.css').read_bytes()).hexdigest()[:10]
 official='https://github.com/SdkcInstruments/Helical'
 def link(url, label, css='', download=False):
     return f'<a class="{css}" href="{url}"'+(' download' if download else '')+f'>{escape(label)}</a>'
-def flow(key,title,original,url,kind):
-    return f'''<article class="patchcard" id="{key}-tool"><div class="card-head"><span class="unit">{kind}</span><span class="mono">built on {original}</span></div><h3>{title}</h3>
+def flow(key, module, original, release, url, kind):
+    return f'''<article class="patchcard" id="{key}-tool"><div class="card-head"><span class="unit">{kind}</span><span class="mono">{original} → {release}</span></div><h3>Patch {module} to {release}</h3>
     <p>{'Start with the original Helical 2.10 beta binary.' if key=='helical' else 'Unzip the original CUH 1.00 archive and choose its UF2 file.'} {link(url,'Get SDKC’s original ↗')}</p>
     <label class="filefield"><span>Choose original {'.bin' if key=='helical' else '.uf2'}</span><input id="{key}-file" type="file" accept="{'.bin' if key=='helical' else '.uf2'}"></label>
     <p class="status" id="{key}-status" role="status">Waiting for the original file.</p><a class="button" id="{key}-save" download hidden>Save patched {'.bin' if key=='helical' else '.uf2'} ↓</a>
     </article>'''
-patchers=flow('helical','Patch Helical to 2.10+c1','2.10 beta',official+'/raw/refs/heads/main/beta/helical_firmware_v2.10.bin','Daisy Seed')+flow('cuh','Patch CUH to 1.00+c1','1.00',official+'/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip','RP2040')
+patchers=flow('helical','Helical','2.10 beta','2.10+c1',official+'/raw/refs/heads/main/beta/helical_firmware_v2.10.bin','Daisy Seed')+flow('cuh','CUH','1.00','1.00+c1',official+'/raw/refs/heads/main/firmware/Cuh_firmware_v1.00.zip','RP2040')
 tables=''
 for name,subtitle,rows in configs:
     tables+=f'<details><summary><code>{name}</code><span>{subtitle}</span></summary><dl class="variables">'
