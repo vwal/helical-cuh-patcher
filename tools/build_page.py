@@ -8,7 +8,8 @@ css_version = sha256((site/'site.css').read_bytes()).hexdigest()[:10]
 app_version = sha256((site/'app.js').read_bytes()).hexdigest()[:10]
 official='https://github.com/SdkcInstruments/Helical'
 def link(url, label, css='', download=False):
-    return f'<a class="{css}" href="{url}"'+(' download' if download else '')+f'>{escape(label)}</a>'
+    target = ' target="_blank" rel="noopener"' if url.startswith(('https://', 'http://', '//')) else ''
+    return f'<a class="{css}" href="{url}"{target}'+(' download' if download else '')+f'>{escape(label)}</a>'
 def flow(key, module, original, release, url, kind):
     return f'''<article class="patchcard" id="{key}-tool"><div class="card-head"><span class="unit">{kind}</span><span class="mono">{original} → {release}</span></div><h3>Patch {module} to {release}</h3>
     <p>{'Start with the original Helical 2.10 beta binary.' if key=='helical' else 'Unzip the original CUH 1.00 archive and choose its UF2 file.'} {link(url,'Get SDKC’s original ↗')}</p>
@@ -74,7 +75,7 @@ profiles=' · '.join(link('downloads/profiles/'+s+'/HMIDI.CFG',l,'',True) for s,
 <section id="guides"><p class="eyebrow">Print editions</p><h2>At the rack</h2>{pdfrow('guide','Player & installation guide','Panel gestures, knob and external-clock divisions, MPE setup, SD settings, installation and recovery.')}{pdfrow('quick-card','Quick reference card','One page of gestures, cloud signals, division settings and MIDI values. Print at actual size.')}</section>
 <section class="credits"><div><h2>About this build</h2><p>An independent custom build by vwal, based directly on SDKC’s original Helical 2.10 beta and CUH 1.00 firmware. There is no upstream community mod.</p>
 <p>Original changes use a {link('LICENSE.txt','custom non-commercial MIT-style license')}. Music made with the instrument can be performed, recorded and sold. {link('NOTICES.txt','Third-party notices')} · {link(official,'SDKC originals ↗')}</p></div><div class="support"><h3>Support the project</h3><p>All downloads are free. If the mod earns a place in your rack, you can support its development.</p>
-<a class="coffee-button" href="https://www.buymeacoffee.com/vwal">
+<a class="coffee-button" href="https://www.buymeacoffee.com/vwal" target="_blank" rel="noopener">
   <svg class="coffee-cup" viewBox="0 0 36 44" aria-hidden="true" focusable="false">
       <path d="M7 12h22l-3 27H10z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M8 7h20l2 5H6z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
